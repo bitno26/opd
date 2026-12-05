@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <meta name="description" content="حوّل ملفات PDF والصور إلى Word قابل للتحرير باستخدام EasyOCR.">
+  <title>تحويل PDF والصور إلى Word</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="Open.html" aria-label="محوّل المستندات، الصفحة الرئيسية">
+        <span class="brand-icon" aria-hidden="true"><i class="icon document"></i></span>
+        <span>محوّل المستندات</span>
+      </a>
+      <a class="engine-link" href="https://github.com/JaidedAI/EasyOCR" target="_blank" rel="noopener">
+        <i class="icon code" aria-hidden="true"></i><bdi>EasyOCR</bdi><span class="external" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-art hero-art-pdf" aria-hidden="true">
+        <div class="art-sheet"><i></i><i></i><i></i><span>PDF</span></div>
+      </div>
+      <div class="hero-copy">
+        <p class="engine-badge"><span aria-hidden="true"></span> التعرّف الضوئي بمحرك <bdi>EasyOCR</bdi></p>
+        <h1 id="headline">حوّل ملفاتك إلى <bdi>Word</bdi></h1>
+        <p class="hero-description">استخرج النص من ملفات <bdi>PDF</bdi> والصور، واحفظه في مستند قابل للتحرير.</p>
+      </div>
+      <div class="hero-art hero-art-docx" aria-hidden="true">
+        <div class="art-sheet"><i></i><i></i><i></i><span>DOCX</span></div>
+      </div>
+    </section>
+    <form id="conversion-form" class="workspace" aria-label="تحويل المستندات">
+      <section class="card source-card" aria-labelledby="upload-title">
+        <div class="card-heading">
+          <span class="section-icon violet" aria-hidden="true"><i class="icon folder"></i></span>
+          <div><h2 id="upload-title">الملفات</h2><p>أضف ملفًا أو أكثر إلى قائمة التحويل.</p></div>
+        </div>
+        <div id="drop-zone" class="drop-zone">
+          <span class="upload-icon" aria-hidden="true"><i class="icon upload"></i></span>
+          <p class="drop-title">اسحب ملفاتك وأفلتها هنا</p>
+          <p class="drop-description">أو اخترها من جهازك</p>
+          <button id="browse" class="button button-outline" type="button">اختيار الملفات</button>
+          <input type="file" id="files" multiple hidden
+                 accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,application/pdf,image/png,image/jpeg,image/webp,image/tiff,image/bmp">
+        </div>
+        <div class="formats">
+          <span dir="ltr">PDF, JPG, PNG, WEBP, TIFF, BMP</span>
+        </div>
+        <p class="form-message" id="form-message" role="alert" hidden></p>
+        <ul class="queue" id="queue" aria-label="قائمة الملفات" hidden></ul>
+      </section>
+      <section class="card settings-card" aria-labelledby="settings-title">
+        <div class="card-heading">
+          <span class="section-icon violet" aria-hidden="true"><i class="icon settings"><b></b></i></span>
+          <div><h2 id="settings-title">إعدادات التحويل</h2><p>اختر الطريقة التي تناسب ملفاتك.</p></div>
+        </div>
+        <fieldset id="settings">
+          <label class="field" for="mode">
+            <span>طريقة التحويل</span>
+            <select name="mode" id="mode" aria-describedby="mode-hint">
+              <option value="auto">تلقائي</option>
+              <option value="text">استخراج نص PDF فقط</option>
+              <option value="ocr">EasyOCR لكل صفحة</option>
+            </select>
+          </label>
+          <p class="hint" id="mode-hint">يستخدم EasyOCR للصور والصفحات الممسوحة عند الحاجة.</p>
+          <label class="field" for="language">
+            <span>لغة التعرّف الضوئي</span>
+            <select name="language" id="language">
+              <option value="ar-en">العربية والإنجليزية</option>
+              <option value="en">الإنجليزية</option>
+              <option value="fr-en">الفرنسية والإنجليزية</option>
+            </select>
+          </label>
+          <details class="advanced">
+            <summary>إعدادات متقدمة</summary>
+            <label class="check"><input type="checkbox" id="thorough" name="thorough" value="1">
+              <span>تحسين التعرف <small>جرّب تحسين التباين وتدوير الصفحات عند ضعف القراءة.</small></span>
+            </label>
+            <label class="check"><input type="checkbox" id="page-breaks" name="page_breaks" value="1" checked>
+              <span>فاصل بين الصفحات الأصلية</span>
+            </label>
+            <label class="field" for="page-range">
+              <span>صفحات PDF</span>
+              <input type="text" id="page-range" name="page_range" dir="ltr" placeholder="1-3, 5" maxlength="1024">
+              <small>اتركه فارغًا لتحويل جميع الصفحات.</small>
+            </label>
+          </details>
+        </fieldset>
+        <button id="convert" class="button button-primary" type="submit">
+          <i class="icon lightning" aria-hidden="true">✧</i><span>تحويل إلى Word</span>
+        </button>
+        <p class="settings-footer">صيغة التنزيل <bdi>‎.docx</bdi></p>
+      </section>
+    </form>
+    <section id="result" class="card result-card" aria-labelledby="result-title" hidden>
+      <div class="result-heading">
+        <div class="card-heading">
+          <span class="section-icon violet" aria-hidden="true"><i class="icon document"></i></span>
+          <div><h2 id="result-title">معاينة النص</h2><p id="result-meta"></p></div>
+        </div>
+        <div class="result-actions">
+          <button class="button button-outline" type="button" id="copy">نسخ المعاينة</button>
+          <button class="button button-primary" id="download" type="button">تنزيل Word</button>
+        </div>
+      </div>
+      <ul id="warnings" class="warnings" hidden></ul>
+      <div class="review-layout">
+        <textarea id="preview" class="text-preview" aria-label="النص المستخرج الكامل"
+                  dir="auto" rows="16" spellcheck="false"></textarea>
+        <details id="source-review" class="source-review">
+          <summary>عرض صورة الأصل</summary>
+          <label class="field" for="review-page">
+            <span>صفحة المصدر</span>
+            <select id="review-page"></select>
+          </label>
+          <p id="review-state" role="status"></p>
+          <a id="review-full" class="button button-outline" target="_blank" rel="noopener" hidden>تكبير الأصل</a>
+          <img id="review-image" alt="صورة الصفحة الأصلية للمراجعة" hidden>
+        </details>
+      </div>
+    </section>
+    <p id="announcement" class="visually-hidden" aria-live="polite"></p>
+  </main>
+  <footer class="footer">
+    <span>محوّل PDF والصور إلى Word</span>
+    <span class="footer-engine"><bdi>EasyOCR</bdi> للتعرّف الضوئي</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "bidi-js": "1.1.0",
+    "docx": "9.16.2",
+    "esbuild": "0.28.2",
+    "onnxruntime-web": "1.31.1",
+    "pdfjs-dist": "6.5.438",
+    "utif": "3.1.0"
+  }
+}
