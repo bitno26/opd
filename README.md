@@ -1,25 +1,29 @@
-<h1 align="center" dir="rtl">تحويل ملفات pdf إلى word بإستخدام OCR</h1>
+<h1 align="center">opd</h1>
+<p align="center" dir="rtl"><strong>تحويل ملفات pdf إلى word بإستخدام OCR</strong></p>
 <p align="center"><strong>Convert PDF to Word Using OCR</strong></p>
 
-<p dir="rtl">حوّل ملفات PDF النصية والممسوحة والصور إلى مستندات Word قابلة للتحرير. بعد تنزيل الحزمة، تعمل الأداة داخل متصفحك دون اتصال بالإنترنت أو تثبيت برامج، وتبقى ملفاتك على جهازك.</p>
+<p dir="rtl">حوّل ملفات PDF النصية والممسوحة والصور إلى مستندات Word قابلة للتحرير. افتح الأداة من الرابط المباشر دون تثبيت برامج. تتم المعالجة داخل المتصفح وتبقى ملفاتك على جهازك.</p>
 
-Convert text PDFs, scanned PDFs, and images to editable Word documents. After downloading the package, the tool runs offline in your browser without installation. Your files stay on your computer.
+Convert text PDFs, scanned PDFs, and images to editable Word documents. Open the direct link with no installation. The browser processes your files on your computer.
 
-| دليل الاستخدام / User guide | حزمة التشغيل / Offline package |
-| --- | --- |
-| [دليل PDF مصوّر · Illustrated PDF guide](./OCR-PDF2DOCX-User-Guide.pdf) | [تنزيل ZIP · Download ZIP](https://github.com/bitno26/OCR-PDF2DOCX/releases/download/v1.0.0/OCR-PDF2DOCX-offline.zip) · [صفحة الإصدار · Release page](https://github.com/bitno26/OCR-PDF2DOCX/releases/tag/v1.0.0) |
+| الأداة / App | دليل الاستخدام / User guide | حزمة العمل دون اتصال / Offline package |
+| --- | --- | --- |
+| [افتح opd مباشرة · Open opd online](https://bitno26.github.io/opd/) | [دليل PDF مصوّر · Illustrated PDF guide](./OCR-PDF2DOCX-User-Guide.pdf) | [تنزيل ZIP · Download ZIP](https://github.com/bitno26/opd/releases/download/v1.0.0/OCR-PDF2DOCX-offline.zip) |
 
-## 1. نزّل الحزمة وافتحها / Download and open
+## 1. افتح opd في المتصفح / Open opd in your browser
 
-<ol dir="rtl">
-  <li>سجّل الدخول بحساب لديه صلاحية الوصول إلى المستودع، ونزّل <code dir="ltr">OCR-PDF2DOCX-offline.zip</code>.</li>
-  <li>فك ضغط الأرشيف بالكامل، ثم افتح مجلد <code dir="ltr">EasyOCR-Browser</code>.</li>
-  <li>افتح <code dir="ltr">Open.html</code> في Brave أو Chrome أو Edge، واترك مجلد <code dir="ltr">assets</code> بجواره.</li>
-</ol>
+<p dir="rtl">افتح الرابط المباشر في Brave أو Chrome أو Edge. يحمّل المتصفح نموذج التعرّف الضوئي عند الحاجة. قد تستغرق أول عملية تعرّف بالعربية وقتًا أطول.</p>
 
-1. Sign in to GitHub with access to the repository and download `OCR-PDF2DOCX-offline.zip`.
-2. Extract the full ZIP and open the `EasyOCR-Browser` folder.
-3. Open `Open.html` in Brave, Chrome, or Edge. Keep `assets` alongside it.
+Open the direct link in Brave, Chrome, or Edge. The browser loads the OCR model when needed. The first Arabic OCR job may take longer.
+
+<details>
+<summary><strong>التشغيل دون اتصال / Offline setup</strong></summary>
+
+<p dir="rtl">نزّل الحزمة من قسم الإصدارات وفك ضغطها بالكامل. افتح <code dir="ltr">EasyOCR-Browser/Open.html</code> في المتصفح واترك مجلد <code dir="ltr">assets</code> بجواره.</p>
+
+Download the release ZIP and extract it in full. Open `EasyOCR-Browser/Open.html` in your browser and keep the `assets` folder alongside it.
+
+</details>
 
 ## 2. أضف الملفات وابدأ التحويل / Add files and convert
 
