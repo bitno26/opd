@@ -1,0 +1,54 @@
+name: Deploy opd to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - OCR-PDF2DOCX-User-Guide.pdf
+  workflow_dispatch:
+
+concurrency:
+  group: opd-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Prepare the static site from the verified browser release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          archive=OCR-PDF2DOCX-offline.zip
+          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" --pattern "$archive" --dir "$RUNNER_TEMP"
+          printf '%s  %s\n' 'd3855faabc5b62977d75a8dae72bc3e04dda542dec8508450632adfb99861017' "$RUNNER_TEMP/$archive" | sha256sum --check
+          unzip -q "$RUNNER_TEMP/$archive" -d "$RUNNER_TEMP/opd-release"
+          release="$RUNNER_TEMP/opd-release/EasyOCR-Browser"
+          mkdir -p _site
+          cp -R "$release/assets" "$release/licenses" _site/
+          sed -e 's|<title>[^<]*</title>|<title>opd</title>|' \
+              -e 's|href="Open.html"|href="./"|' \
+              -e 's|<span>محوّل المستندات</span>|<span>opd</span>|' \
+              "$release/Open.html" > _site/index.html
+          cp OCR-PDF2DOCX-User-Guide.pdf _site/guide.pdf
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
